@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesrop Tarkhanyan · Software Engineer</title>
+<meta name="description" content="Mesrop Tarkhanyan — Software Engineer: AWS, Terraform, AI agents with Claude and LangChain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {--paper:#fbf8f1;--paper-2:#f3eee2;--ink:#14161f;--muted:#646778;--rule:#e2dac6;--accent:#a67c00;}
+  [data-theme="dark"] {--paper:#0e1020;--paper-2:#151832;--ink:#ecebf3;--muted:#9a9cb4;--rule:#2a2e52;--accent:#d4a73a;}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.65; transition: background .3s, color .3s; }
+  a { color: inherit; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .serif { font-family: "Playfair Display", Georgia, serif; }
+
+  /* layout: fixed sidebar + content */
+  html { scroll-padding-top: 72px; }
+  .bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .bar-in { max-width: 1200px; margin: 0 auto; height: 60px; padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .bar nav { grid-column: 2; align-items: center; }
+  .bar-btns { grid-column: 3; justify-self: end; display: flex; gap: 10px; }
+  .bar nav a.nav-contact { color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 6px 16px; }
+  .bar nav a.nav-contact::after { display: none; }
+  .bar nav a.nav-contact:hover, .bar nav a.nav-contact.active { background: var(--accent); color: var(--paper); }
+  .bar nav a.nav-contact.active span, .bar nav a.nav-contact:hover span { color: var(--paper); }
+  .bar nav { display: flex; gap: 22px; }
+  .bar nav a { text-decoration: none; font-size: .92rem; color: var(--muted); display: flex; gap: 6px; align-items: baseline; transition: color .2s; }
+  .bar nav a span { font-family: "IBM Plex Mono", monospace; font-size: .7rem; }
+  .bar nav a:hover, .bar nav a.active { color: var(--ink); }
+  .bar nav a.active span { color: var(--accent); }
+  .theme-btn, .menu-btn { background: none; border: 1px solid var(--rule); color: var(--ink); width: 34px; height: 34px; cursor: pointer; font-size: .9rem; }
+  .menu-btn { display: none; font-size: 1.1rem; }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-bottom: 36px; }
+  .hero h1 { font-family: "Playfair Display", serif; font-weight: 600; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.1; }
+  .hero .role { color: var(--muted); margin: 10px 0 4px; font-size: 1.1rem; }
+  .hero .loc { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--muted); }
+  .photo { width: 150px; height: 150px; position: relative; }
+  .photo::after { content: ""; position: absolute; inset: 8px -8px -8px 8px; border: 1.5px solid var(--accent); z-index: 0; }
+  .photo img, .photo .initials { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.2); background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", serif; font-size: 2.4rem; }
+  main { padding: 72px 24px 40px; max-width: 1040px; margin: 0 auto; }
+
+  /* intro */
+  .intro { font-family: "Playfair Display", serif; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.3; font-weight: 400; margin-bottom: 40px; }
+  .intro em { color: var(--accent); font-style: normal; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+  .cta a { text-decoration: none; padding: 11px 20px; border: 1.5px solid var(--ink); font-weight: 500; font-size: .95rem; transition: background .2s, color .2s; }
+  .cta a.primary, .cta a:hover { background: var(--ink); color: var(--paper); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stat { padding: 22px 18px; border-left: 1px solid var(--rule); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-family: "Playfair Display", serif; font-weight: 600; font-size: 2.2rem; line-height: 1.1; }
+  .stat span { font-size: .85rem; color: var(--muted); }
+
+  /* sections */
+  section { padding-top: 88px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .sec-head .num { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: .85rem; }
+  .sec-head h2 { font-family: "Playfair Display", serif; font-weight: 600; font-size: 1.9rem; }
+  .sec-head::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); transform: translateY(-6px); }
+
+  .rows { list-style: none; }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .row:last-child { border-bottom: 0; }
+  .row .when { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--muted); padding-top: 3px; }
+  .row h3 { font-size: 1.05rem; font-weight: 600; }
+  .row .org { color: var(--muted); font-size: .95rem; }
+  .row p { color: var(--muted); font-size: .95rem; }
+
+  .roles { list-style: none; margin-top: 14px; border-left: 2px solid var(--rule); }
+  .roles li { position: relative; padding: 0 0 14px 20px; }
+  .roles li:last-child { padding-bottom: 0; }
+  .roles li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+  .roles li:first-child::before { background: var(--accent); }
+  .role-title { font-weight: 600; }
+  .role-note { color: var(--muted); font-weight: 400; }
+  .role-when { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--muted); }
+
+  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 14px 24px; }
+  .skills dt { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--muted); padding-top: 3px; }
+  .skills dd { font-size: 1rem; }
+  .skills dd span:not(:last-child)::after { content: " / "; color: var(--accent); }
+
+  .contact p { font-family: "Playfair Display", serif; font-size: 1.4rem; line-height: 1.4; margin-bottom: 24px; }
+  .contact .mail { font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; text-decoration: none; border-bottom: 2px solid var(--accent); }
+  footer { margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: .82rem; color: var(--muted); }
+
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; }
+  .cert-card { display: flex; gap: 20px; align-items: flex-start; padding: 24px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper-2); transition: border-color .3s, transform .3s, box-shadow .3s; }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+  .cert-icon { flex: none; width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--rule); background: var(--paper); padding: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cert-icon img { width: 100%; height: 100%; object-fit: contain; }
+  .cert-letter { font-family: "IBM Plex Mono", monospace; font-weight: 500; color: var(--accent); font-size: 1.1rem; }
+  .cert-card h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.35; transition: color .3s; }
+  .cert-card:hover h3 { color: var(--accent); }
+  .cert-issuer { color: var(--muted); margin-top: 4px; font-size: .95rem; }
+  .cert-date { color: var(--muted); font-size: .85rem; opacity: .8; }
+  .talk-desc { color: var(--muted); font-size: .95rem; margin-top: 10px; }
+  .talk-link { text-decoration: none; }
+  .talk-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .talk-photo { flex: 0 0 42%; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); align-self: stretch; }
+  .talk-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .cert-card.talk:hover .talk-photo img { transform: scale(1.04); }
+  @media (max-width: 900px) { .cert-card.talk { flex-direction: column; } .talk-photo { flex: none; width: 100%; aspect-ratio: 16 / 9; } }
+  .cert-card.talk { grid-column: 1 / -1; }
+  .cert-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .cert-tags span { font-size: .78rem; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; color: var(--muted); }
+
+  /* interactivity: scroll reveal, hover states, animated nav, floating photo */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; transition-delay: calc(var(--d, 0) * 90ms); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .bar { transition: box-shadow .3s, background .3s; }
+  .bar.scrolled { box-shadow: 0 8px 30px rgba(0,0,0,.18); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); }
+  .bar nav a { position: relative; }
+  .bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .bar nav a:hover::after, .bar nav a.active::after { transform: scaleX(1); }
+  .photo { animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  .loc .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin: 0 6px 1px 10px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+  .row { padding-left: 14px; padding-right: 14px; transition: background .3s, box-shadow .3s; }
+  .row h3 { transition: color .3s; }
+  .row:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); box-shadow: inset 3px 0 0 var(--accent); }
+  .row:hover h3 { color: var(--accent); }
+  .stat { transition: transform .3s; }
+  .stat:hover { transform: translateY(-4px); }
+  .skills dd span { transition: color .2s; cursor: default; }
+  .skills dd span:hover { color: var(--accent); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 18px 40px; }
+  .contact .mail span { display: block; font-family: "Inter", sans-serif; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .contact .mail:hover { color: var(--accent); }
+  .cta a, .contact .mail { transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+  .cta a:hover { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .photo, .loc .dot { animation: none; }
+  }
+
+  @media (max-width: 900px) {
+    .bar-in { height: 56px; padding: 0 16px; }
+    .bar nav a.nav-contact { border: 0; border-radius: 0; padding: 12px 0; }
+    .menu-btn { display: block; }
+    .bar nav { display: none; position: absolute; top: 56px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 16px 12px; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+    .bar nav.open { display: flex; }
+    .bar nav a { padding: 12px 0; font-size: 1.05rem; border-bottom: 1px solid var(--rule); }
+    .bar nav a:last-child { border-bottom: 0; }
+    main { padding: 40px 16px 32px; }
+    .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 28px; }
+    .photo { width: 180px; height: 180px; }
+    .intro { text-align: center; }
+    .cta { justify-content: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .row, .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 12px; }
+  }
+.hero h1{font-size:clamp(2.6rem,5vw,3.6rem)}.photo::after{inset:-8px;border-radius:50%}
+.photo img,.photo .initials{border-radius:50%}.cta a{border-color:var(--accent);color:var(--accent)}
+.cta a.primary,.cta a:hover{background:var(--accent);color:var(--paper)}.stat b{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <nav id="nav">
+      <a href="#services"><span>01</span>Services</a>
+      <a href="#experience"><span>02</span>Experience</a>
+      <a href="#certifications"><span>03</span>Certifications</a>
+      <a href="#skills"><span>04</span>Skills</a>
+      <a href="#speaking"><span>05</span>Speaking</a>
+      <a href="#education"><span>06</span>Education</a>
+      <a href="#contact" class="nav-contact"><span>07</span>Contact</a>
+    </nav>
+    <div class="bar-btns">
+      <button class="theme-btn" aria-label="Toggle theme">☾</button>
+      <button class="menu-btn" id="menu" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="photo">
+      <img src="assets/profile.png" alt="Mesrop Tarkhanyan" onerror="this.outerHTML='<div class=initials>MT</div>'">
+    </div>
+    <div>
+      <h1>Mesrop Tarkhanyan</h1>
+      <p class="role">Software Engineer · AWS, Terraform, AI Agents</p>
+      <p class="loc">Yerevan, Armenia<span class="dot"></span>Open to opportunities</p>
+    </div>
+  </div>
+  <p class="intro">Hi, I'm Mesrop, a software engineer. I build <em>Python backends</em>, <em>cloud infrastructure</em> on AWS with Terraform, <em>CI/CD pipelines</em> and <em>AI agents</em> with LangChain and LangGraph. Open to opportunities.</p>
+  <div class="cta">
+    <a class="primary" href="#contact">Let's talk</a>
+    <a href="https://www.linkedin.com/in/mesropt" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/mesropt" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>years in software engineering</span></div>
+    <div class="stat"><b>3</b><span>certifications: AWS, Claude, Terraform</span></div>
+  </div>
+
+  <section id="services">
+    <div class="sec-head"><span class="num">01</span><h2>Services</h2></div>
+    <ul class="rows">
+      <li class="row"><div class="when">AI</div><div><h3>AI Agents</h3><p>Designing and building LLM agents with Claude and LangChain: tools, evaluation and monitoring in production.</p></div></li>
+      <li class="row"><div class="when">Cloud</div><div><h3>Cloud on AWS</h3><p>Building and running cloud infrastructure on AWS.</p></div></li>
+      <li class="row"><div class="when">IaC</div><div><h3>Infrastructure as Code</h3><p>Reproducible environments with Terraform and CI/CD pipelines.</p></div></li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="num">02</span><h2>Experience</h2></div>
+    <ul class="rows">
+      <li class="row"><div class="when">May 2023 – Present</div><div><h3>Quantori</h3><div class="org">Remote (Boston, Massachusetts, USA)</div>
+        <ul class="roles">
+          <li><div class="role-title">Software Engineer</div><div class="role-when">Nov 2025 – Present</div></li>
+          <li><div class="role-title">Technical Lead <span class="role-note">· Quantori Academy</span></div><div class="role-when">Nov 2025 – Feb 2026</div></li>
+          <li><div class="role-title">Junior Software Engineer</div><div class="role-when">Sep 2023 – Dec 2025</div></li>
+          <li><div class="role-title">Software Engineer Intern</div><div class="role-when">May 2023 – Sep 2023</div></li>
+        </ul></div></li>
+      <li class="row"><div class="when">Sep 2015 – Apr 2022</div><div><h3>Corporate Counsel</h3><div class="org">TASHIR · Moscow</div></div></li>
+      <li class="row"><div class="when">Sep 2016 – Jun 2020</div><div><h3>Lomonosov Moscow State University</h3><div class="org">Moscow</div>
+        <ul class="roles">
+          <li><div class="role-title">PhD Researcher</div><div class="role-when">Sep 2016 – Jun 2020</div></li>
+          <li><div class="role-title">Assistant Lecturer</div><div class="role-when">Sep 2018 – Feb 2019</div></li>
+        </ul></div></li>
+    </ul>
+  </section>
+
+  <section id="certifications">
+    <div class="sec-head"><span class="num">03</span><h2>Certifications</h2></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon"><img src="assets/certs/aws.png" alt="" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=aws.amazon.com&amp;sz=128'"></div>
+        <div><h3>AWS Certified Cloud Practitioner (CLF-C02)</h3><div class="cert-issuer">Amazon Web Services</div><div class="cert-date">2025</div><div class="cert-tags"><span>Cloud</span><span>AWS</span></div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><img src="assets/certs/claude.png" alt="" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=128'"></div>
+        <div><h3>Claude Certified Developer – Foundations</h3><div class="cert-issuer">Anthropic</div><div class="cert-date">2026</div><div class="cert-tags"><span>Claude API</span><span>Prompting</span><span>AI Agents</span></div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><img src="assets/certs/terraform.png" alt="" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=terraform.io&amp;sz=128'"></div>
+        <div><h3>HashiCorp Certified: Terraform Associate (004)</h3><div class="cert-issuer">HashiCorp</div><div class="cert-date">2026</div><div class="cert-tags"><span>Infrastructure as Code</span><span>Terraform</span></div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><img src="assets/certs/langchain.png" alt="" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=langchain.com&amp;sz=128'"></div>
+        <div><h3>LangChain Certified Agent Engineer</h3><div class="cert-issuer">LangChain</div><div class="cert-date">In Progress</div><div class="cert-tags"><span>LangChain</span><span>LangGraph</span><span>AI Agents</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="num">04</span><h2>Skills</h2></div>
+    <dl class="skills">
+      <dt>AI &amp; LLM</dt><dd><span>AI Agents</span><span>Claude</span><span>LangChain</span><span>Fine Tuning</span><span>Agent monitoring</span></dd>
+      <dt>Cloud &amp; Infra</dt><dd><span>AWS</span><span>Terraform</span><span>Infrastructure as Code</span><span>GitHub Actions</span></dd>
+      <dt>Languages</dt><dd><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>English</span><span>Russian</span><span>Armenian</span></dd>
+    </dl>
+  </section>
+
+  <section id="speaking">
+    <div class="sec-head"><span class="num">05</span><h2>Speaking</h2></div>
+    <div class="cert-grid">
+      <div class="cert-card talk">
+        <a class="talk-photo" href="assets/speaking/pyerevan-26.png" target="_blank" rel="noopener"><img src="assets/speaking/pyerevan-26.png" alt="Mesrop Tarkhanyan speaking at PYerevan #26" loading="lazy"></a>
+        <div>
+          <div class="cert-date">May 30, 2025 · National Polytechnic University of Armenia, Yerevan</div>
+          <h3><a class="talk-link" href="https://www.eventbrite.com/e/pyerevan-26-python-community-meetup-tickets-1372540117439" target="_blank" rel="noopener">Handy PyCharm Tools for Emerging Python Backend Developers ↗</a></h3>
+          <div class="cert-issuer">Speaker at PYerevan #26: Python community meetup · hosted by PYerevan and PMI Science R&amp;D Center</div>
+          <p class="talk-desc">A talk on built-in tools and features in PyCharm Professional that make backend developers more productive: practical tips to improve code quality, streamline navigation and optimize the debugging workflow in everyday Django development.</p>
+          <div class="cert-tags"><span>PyCharm</span><span>Python</span><span>Django</span><span>Debugging</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="num">06</span><h2>Education</h2></div>
+    <ul class="rows">
+      <li class="row"><div class="when">2016 – 2020</div><div><h3>Postgraduate Degree</h3><div class="org">Lomonosov Moscow State University (MSU)</div></div></li>
+      <li class="row"><div class="when">2010 – 2015</div><div><h3>Master's Degree</h3><div class="org">Lomonosov Moscow State University (MSU)</div></div></li>
+      <li class="row"><div class="when">Jul 2012</div><div><h3>International Exchange Program: Advanced English &amp; Academic Communication</h3><div class="org">Loyola University New Orleans</div></div></li>
+      <li class="row"><div class="when">Jul 2011</div><div><h3>Intensive English Language Program</h3><div class="org">Kaplan International College London</div></div></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="sec-head"><span class="num">07</span><h2>Let's Talk</h2></div>
+    <p>Open to conversations about AI agents, cloud infrastructure and engineering roles.</p>
+    <div class="contact-links">
+      <a class="mail" href="mailto:mesroptnamak@gmail.com"><span>Email</span>mesroptnamak@gmail.com</a>
+      <a class="mail" href="https://t.me/mesropt" target="_blank" rel="noopener"><span>Telegram</span>@mesropt</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Mesrop Tarkhanyan</footer>
+</main>
+
+<script>
+  const root = document.documentElement, btns = [...document.querySelectorAll('.theme-btn')];
+  const apply = t => { root.dataset.theme = t; btns.forEach(b => b.textContent = t === 'dark' ? '☀' : '☾'); };
+  let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  apply(saved || 'dark');
+  btns.forEach(b => b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(t); try { localStorage.setItem('theme', t); } catch (e) {} });
+
+  const nav = document.getElementById('nav'), menu = document.getElementById('menu');
+  menu.onclick = () => { nav.classList.toggle('open'); menu.textContent = nav.classList.contains('open') ? '✕' : '☰'; };
+  const links = [...document.querySelectorAll('#nav a')];
+  links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.textContent = '☰'; }));
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+  // navbar shadow after scrolling
+  const bar = document.querySelector('.bar');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  // scroll reveal with stagger inside each list
+  const revealTargets = '.hero, .intro, .cta, .stat, .sec-head, .row, .cert-card, .skills dt, .skills dd, .contact p, .contact .mail';
+  document.querySelectorAll(revealTargets).forEach(el => {
+    el.classList.add('reveal');
+    el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 6));
+  });
+  const revealer = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealer.unobserve(e.target); }
+  }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
+
+  // count-up numbers in the stats strip
+  const countUp = el => {
+    const m = el.textContent.match(/^([\d.]+)(.*)$/); if (!m) return;
+    const target = parseFloat(m[1]), decimals = (m[1].split('.')[1] || '').length, start = performance.now();
+    const step = now => {
+      const p = Math.min((now - start) / 1200, 1), v = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(decimals) + m[2];
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const counter = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { countUp(e.target); counter.unobserve(e.target); }
+  }), { threshold: .6 });
+  document.querySelectorAll('.stat b').forEach(b => counter.observe(b));
+</script>
+</body>
+</html>
