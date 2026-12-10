@@ -108,8 +108,7 @@
   .talk-photo { flex: 0 0 42%; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); align-self: stretch; }
   .talk-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
   .cert-card.talk:hover .talk-photo img { transform: scale(1.04); }
-  @media (max-width: 900px) { .cert-card.talk { flex-direction: column; } .talk-photo { flex: none; width: 100%; aspect-ratio: 16 / 9; } .talk-photo.poster { aspect-ratio: 1; } }
-  .talk-photo.poster { flex: 0 0 260px; align-self: flex-start; aspect-ratio: 1; }
+  @media (max-width: 900px) { .cert-card.talk { flex-direction: column; } .talk-photo { flex: none; width: 100%; aspect-ratio: 16 / 9; } }
   .cert-card.talk { grid-column: 1 / -1; }
   .verify { display: inline-block; margin-top: 14px; font-size: .85rem; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
   .verify:hover { border-color: var(--accent); }
@@ -272,7 +271,7 @@
     <div class="sec-head"><span class="num">04</span><h2>Hackathons</h2></div>
     <div class="cert-grid">
       <div class="cert-card talk">
-        <a class="talk-photo poster" href="assets/hackathons/built-with-claude-life-sciences.png" target="_blank" rel="noopener"><img src="assets/hackathons/built-with-claude-life-sciences.png" alt="Built with Claude: Life Sciences hackathon" loading="lazy"></a>
+        <div class="cert-icon"><img src="assets/certs/anthropic.png" alt=""></div>
         <div><h3><a class="talk-link" href="https://cerebralvalley.ai/e/built-with-claude-life-sciences" target="_blank" rel="noopener">Built with Claude: Life Sciences · Hackathon Participant</a></h3><div class="cert-issuer">Anthropic &amp; Cerebral Valley · in partnership with Gladstone Institutes</div><div class="cert-date">July 2026 · Builder track</div><p class="talk-desc">Selected as one of 500 participants worldwide, alongside researchers, clinicians, bioinformaticians and biotech builders, for a week-long global hackathon. Builder track: creating working software for life sciences users with Claude Code.</p><div class="cert-tags"><span>Claude Code</span><span>Life Sciences</span><span>Hackathon</span></div><a class="verify" href="https://cerebralvalley.ai/e/built-with-claude-life-sciences" target="_blank" rel="noopener">Event page ↗</a></div>
       </div>
     </div>
