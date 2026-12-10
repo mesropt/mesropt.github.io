@@ -121,6 +121,7 @@
   .bar nav a { position: relative; }
   .bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
   .bar nav a:hover::after, .bar nav a.active::after { transform: scaleX(1); }
+  .photo img { object-position: 0% 50%; }
   .photo { animation: float 6s ease-in-out infinite; }
   @keyframes float { 50% { transform: translateY(-10px); } }
   .loc .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin: 0 6px 1px 10px; animation: pulse 2s infinite; }
@@ -174,10 +175,11 @@
       <a href="#services"><span>01</span>Services</a>
       <a href="#experience"><span>02</span>Experience</a>
       <a href="#certifications"><span>03</span>Certifications</a>
-      <a href="#skills"><span>04</span>Skills</a>
-      <a href="#speaking"><span>05</span>Speaking</a>
-      <a href="#education"><span>06</span>Education</a>
-      <a href="#contact" class="nav-contact"><span>07</span>Contact</a>
+      <a href="#hackathons"><span>04</span>Hackathons</a>
+      <a href="#skills"><span>05</span>Skills</a>
+      <a href="#speaking"><span>06</span>Speaking</a>
+      <a href="#education"><span>07</span>Education</a>
+      <a href="#contact" class="nav-contact"><span>08</span>Contact</a>
     </nav>
     <div class="bar-btns">
       <button class="theme-btn" aria-label="Toggle theme">☾</button>
@@ -206,7 +208,7 @@
 
   <div class="stats">
     <div class="stat"><b>4</b><span>years in software engineering</span></div>
-    <div class="stat"><b>3</b><span>certifications: AWS, Claude, Terraform</span></div>
+    <div class="stat"><b>4</b><span>certifications: AWS, Claude, Terraform, System Analysis</span></div>
   </div>
 
   <section id="services">
@@ -253,14 +255,28 @@
         <div><h3><a class="talk-link" href="https://www.credly.com/badges/cc92586a-1b8a-4e6c-950b-8cf6c4cfe4ff" target="_blank" rel="noopener">Terraform Associate (004)</a></h3><div class="cert-issuer">HashiCorp</div><div class="cert-date">2026</div><div class="cert-tags"><span>Infrastructure as Code</span><span>Terraform</span></div><a class="verify" href="https://www.credly.com/badges/cc92586a-1b8a-4e6c-950b-8cf6c4cfe4ff" target="_blank" rel="noopener">Verify on Credly ↗</a></div>
       </div>
       <div class="cert-card">
+        <div class="cert-icon"><img src="assets/certs/codenest.png" alt=""></div>
+        <div><h3><a class="talk-link" href="https://cert.tough-dev.school/H4pmxNy7rsWyYAqNaiapE8/" target="_blank" rel="noopener">System Analysis</a></h3><div class="cert-issuer">CodeNest school · course by Anton Davydov</div><div class="cert-date">June 2026</div><p class="talk-desc">Working with stakeholders and requirements, identifying system components and the connections between them, and choosing architectural styles (monolithic, microkernel, pipeline, event-driven) based on business analysis. Refactoring complex systems and eliminating anti-patterns.</p><div class="cert-tags"><span>System Analysis</span><span>Software Architecture</span><span>Event-Driven Architecture</span><span>Requirements</span></div><a class="verify" href="https://cert.tough-dev.school/H4pmxNy7rsWyYAqNaiapE8/" target="_blank" rel="noopener">Verify certificate ↗</a></div>
+      </div>
+      <div class="cert-card">
         <div class="cert-icon"><img src="assets/certs/langchain.png" alt="" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=langchain.com&amp;sz=128'"></div>
         <div><h3>LangChain Certified Agent Engineer</h3><div class="cert-issuer">LangChain</div><div class="cert-date">In Progress</div><div class="cert-tags"><span>LangChain</span><span>LangGraph</span><span>AI Agents</span></div></div>
       </div>
     </div>
   </section>
 
+  <section id="hackathons">
+    <div class="sec-head"><span class="num">04</span><h2>Hackathons</h2></div>
+    <div class="cert-grid">
+      <div class="cert-card talk">
+        <div class="cert-icon"><img src="assets/certs/anthropic.png" alt=""></div>
+        <div><h3><a class="talk-link" href="https://cerebralvalley.ai/e/built-with-claude-life-sciences" target="_blank" rel="noopener">Built with Claude: Life Sciences · Hackathon Participant</a></h3><div class="cert-issuer">Anthropic &amp; Cerebral Valley · in partnership with Gladstone Institutes</div><div class="cert-date">July 2026 · Builder track</div><p class="talk-desc">Selected as one of 500 participants worldwide, alongside researchers, clinicians, bioinformaticians and biotech builders, for a week-long global hackathon. Builder track: creating working software for life sciences users with Claude Code.</p><div class="cert-tags"><span>Claude Code</span><span>Life Sciences</span><span>Hackathon</span></div><a class="verify" href="https://cerebralvalley.ai/e/built-with-claude-life-sciences" target="_blank" rel="noopener">Event page ↗</a></div>
+      </div>
+    </div>
+  </section>
+
   <section id="skills">
-    <div class="sec-head"><span class="num">04</span><h2>Skills</h2></div>
+    <div class="sec-head"><span class="num">05</span><h2>Skills</h2></div>
     <dl class="skills">
       <dt>AI &amp; LLM</dt><dd><span>AI Agents</span><span>Claude</span><span>LangChain</span><span>Fine Tuning</span><span>Agent monitoring</span></dd>
       <dt>Cloud &amp; Infra</dt><dd><span>AWS</span><span>Terraform</span><span>Infrastructure as Code</span><span>GitHub Actions</span></dd>
@@ -269,7 +285,7 @@
   </section>
 
   <section id="speaking">
-    <div class="sec-head"><span class="num">05</span><h2>Speaking</h2></div>
+    <div class="sec-head"><span class="num">06</span><h2>Speaking</h2></div>
     <div class="cert-grid">
       <div class="cert-card talk">
         <a class="talk-photo" href="assets/speaking/pyerevan-26.png" target="_blank" rel="noopener"><img src="assets/speaking/pyerevan-26.png" alt="Mesrop Tarkhanyan speaking at PYerevan #26" loading="lazy"></a>
@@ -285,7 +301,7 @@
   </section>
 
   <section id="education">
-    <div class="sec-head"><span class="num">06</span><h2>Education</h2></div>
+    <div class="sec-head"><span class="num">07</span><h2>Education</h2></div>
     <ul class="rows">
       <li class="row"><div class="when">2016 – 2020</div><div><h3>Postgraduate Degree</h3><div class="org">Lomonosov Moscow State University (MSU)</div></div></li>
       <li class="row"><div class="when">2010 – 2015</div><div><h3>Master's Degree</h3><div class="org">Lomonosov Moscow State University (MSU)</div></div></li>
@@ -295,11 +311,12 @@
   </section>
 
   <section id="contact" class="contact">
-    <div class="sec-head"><span class="num">07</span><h2>Let's Talk</h2></div>
+    <div class="sec-head"><span class="num">08</span><h2>Let's Talk</h2></div>
     <p>Open to conversations about AI agents, cloud infrastructure and engineering roles.</p>
     <div class="contact-links">
       <a class="mail" href="mailto:mesroptnamak@gmail.com"><span>Email</span>mesroptnamak@gmail.com</a>
       <a class="mail" href="https://t.me/mesropt" target="_blank" rel="noopener"><span>Telegram</span>@mesropt</a>
+      <a class="mail" href="https://www.instagram.com/mesropnem/" target="_blank" rel="noopener"><span>Instagram</span>@mesropnem</a>
     </div>
   </section>
 
