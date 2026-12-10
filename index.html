@@ -4,7 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesrop Tarkhanyan · Software Engineer</title>
-<meta name="description" content="Mesrop Tarkhanyan — Software Engineer: AWS, Terraform, AI agents with Claude and LangChain.">
+<meta name="description" content="Mesrop Tarkhanyan, Software Engineer in Yerevan: Python backends, cloud infrastructure on AWS with Terraform, CI/CD pipelines and AI agents with LangChain and LangGraph.">
+<link rel="canonical" href="https://mesropt.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://mesropt.github.io/">
+<meta property="og:title" content="Mesrop Tarkhanyan · Software Engineer">
+<meta property="og:description" content="Mesrop Tarkhanyan, Software Engineer in Yerevan: Python backends, cloud infrastructure on AWS with Terraform, CI/CD pipelines and AI agents with LangChain and LangGraph.">
+<meta property="og:image" content="https://mesropt.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mesrop Tarkhanyan, Software Engineer">
+<meta property="profile:first_name" content="Mesrop">
+<meta property="profile:last_name" content="Tarkhanyan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mesrop Tarkhanyan · Software Engineer">
+<meta name="twitter:description" content="Mesrop Tarkhanyan, Software Engineer in Yerevan: Python backends, cloud infrastructure on AWS with Terraform, CI/CD pipelines and AI agents with LangChain and LangGraph.">
+<meta name="twitter:image" content="https://mesropt.github.io/assets/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "@id": "https://mesropt.github.io/#person",
+ "name": "Mesrop Tarkhanyan",
+ "givenName": "Mesrop",
+ "familyName": "Tarkhanyan",
+ "jobTitle": "Software Engineer",
+ "description": "Mesrop Tarkhanyan, Software Engineer in Yerevan: Python backends, cloud infrastructure on AWS with Terraform, CI/CD pipelines and AI agents with LangChain and LangGraph.",
+ "url": "https://mesropt.github.io/",
+ "image": "https://mesropt.github.io/assets/profile.png",
+ "email": "mailto:mesroptnamak@gmail.com",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Yerevan",
+  "addressCountry": "AM"
+ },
+ "worksFor": {
+  "@type": "Organization",
+  "name": "Quantori",
+  "url": "https://quantori.com"
+ },
+ "alumniOf": {
+  "@type": "CollegeOrUniversity",
+  "name": "Lomonosov Moscow State University"
+ },
+ "knowsLanguage": [
+  "en",
+  "ru",
+  "hy",
+  "es"
+ ],
+ "knowsAbout": [
+  "Python",
+  "AWS",
+  "Terraform",
+  "Infrastructure as Code",
+  "CI/CD",
+  "AI agents",
+  "LangChain",
+  "LangGraph",
+  "Claude",
+  "System analysis"
+ ],
+ "hasCredential": [
+  {
+   "@type": "EducationalOccupationalCredential",
+   "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+   "credentialCategory": "certification",
+   "recognizedBy": {
+    "@type": "Organization",
+    "name": "Amazon Web Services"
+   },
+   "url": "https://www.credly.com/badges/1f68d891-6b09-4b9b-accb-ae0e29677dd1"
+  },
+  {
+   "@type": "EducationalOccupationalCredential",
+   "name": "Claude Certified Developer – Foundations",
+   "credentialCategory": "certification",
+   "recognizedBy": {
+    "@type": "Organization",
+    "name": "Anthropic"
+   },
+   "url": "https://www.credly.com/badges/3ab16f3d-ea4a-4404-ad54-c932584ba734"
+  },
+  {
+   "@type": "EducationalOccupationalCredential",
+   "name": "HashiCorp Certified: Terraform Associate (004)",
+   "credentialCategory": "certification",
+   "recognizedBy": {
+    "@type": "Organization",
+    "name": "HashiCorp"
+   },
+   "url": "https://www.credly.com/badges/cc92586a-1b8a-4e6c-950b-8cf6c4cfe4ff"
+  },
+  {
+   "@type": "EducationalOccupationalCredential",
+   "name": "System Analysis",
+   "credentialCategory": "certification",
+   "recognizedBy": {
+    "@type": "Organization",
+    "name": "CodeNest school"
+   },
+   "url": "https://cert.tough-dev.school/H4pmxNy7rsWyYAqNaiapE8/"
+  }
+ ],
+ "sameAs": [
+  "https://www.linkedin.com/in/mesropt",
+  "https://github.com/mesropt",
+  "https://t.me/mesropt",
+  "https://www.instagram.com/mesropnem/"
+ ]
+}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/profile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +193,10 @@
   .role-note { color: var(--muted); font-weight: 400; }
   .role-when { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--muted); }
 
+  .lang { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .meter { display: inline-flex; gap: 6px; }
+  .meter i { width: 22px; height: 6px; border-radius: 3px; background: var(--rule); }
+  .meter i.on { background: var(--accent); }
   .skills { display: grid; grid-template-columns: 170px 1fr; gap: 14px 24px; }
   .skills dt { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--muted); padding-top: 3px; }
   .skills dd { font-size: 1rem; }
@@ -181,7 +295,8 @@
       <a href="#skills"><span>05</span>Skills</a>
       <a href="#speaking"><span>06</span>Speaking</a>
       <a href="#education"><span>07</span>Education</a>
-      <a href="#contact" class="nav-contact"><span>08</span>Contact</a>
+      <a href="#languages"><span>08</span>Languages</a>
+      <a href="#contact" class="nav-contact"><span>09</span>Contact</a>
     </nav>
     <div class="bar-btns">
       <button class="theme-btn" aria-label="Toggle theme">☾</button>
@@ -206,6 +321,7 @@
     <a class="primary" href="#contact">Let's talk</a>
     <a href="https://www.linkedin.com/in/mesropt" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/mesropt" target="_blank" rel="noopener">GitHub</a>
+    <a href="assets/Mesrop_Tarkhanyan_CV.pdf" download>Download CV ↓</a>
   </div>
 
   <div class="stats">
@@ -232,8 +348,8 @@
           <li><div class="role-title">Junior Software Engineer</div><div class="role-when">Sep 2023 – Dec 2025</div></li>
           <li><div class="role-title">Software Engineer Intern</div><div class="role-when">May 2023 – Sep 2023</div></li>
         </ul></div></li>
-      <li class="row"><div class="when">Sep 2015 – Apr 2022</div><div><h3>Corporate Counsel</h3><div class="org">Tashir Group · Moscow</div></div></li>
-      <li class="row"><div class="when">Sep 2016 – Jun 2020</div><div><h3>Lomonosov Moscow State University</h3><div class="org">Moscow</div>
+      <li class="row"><div class="when">Sep 2015 – Apr 2022</div><div><h3>Corporate Counsel</h3><div class="org">Tashir Group</div></div></li>
+      <li class="row"><div class="when">Sep 2016 – Jun 2020</div><div><h3>Lomonosov Moscow State University</h3>
         <ul class="roles">
           <li><div class="role-title">PhD Researcher</div><div class="role-when">Sep 2016 – Jun 2020</div></li>
           <li><div class="role-title">Assistant Lecturer</div><div class="role-when">Sep 2018 – Feb 2019</div></li>
@@ -282,7 +398,7 @@
     <dl class="skills">
       <dt>AI &amp; LLM</dt><dd><span>AI Agents</span><span>Claude</span><span>LangChain</span><span>Fine Tuning</span><span>Agent monitoring</span></dd>
       <dt>Cloud &amp; Infra</dt><dd><span>AWS</span><span>Terraform</span><span>Infrastructure as Code</span><span>GitHub Actions</span></dd>
-      <dt>Languages</dt><dd><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>English</span><span>Russian</span><span>Armenian</span></dd>
+      <dt>Programming</dt><dd><span>Python</span><span>JavaScript</span><span>HTML/CSS</span></dd>
     </dl>
   </section>
 
@@ -312,8 +428,18 @@
     </ul>
   </section>
 
+  <section id="languages">
+    <div class="sec-head"><span class="num">08</span><h2>Languages</h2></div>
+    <ul class="rows">
+      <li class="row"><div class="when">Native</div><div class="lang"><h3>Armenian</h3><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div></li>
+      <li class="row"><div class="when">Native</div><div class="lang"><h3>Russian</h3><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div></li>
+      <li class="row"><div class="when">B2 · Upper-Intermediate</div><div class="lang"><h3>English</h3><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></li>
+      <li class="row"><div class="when">A1 · Beginner</div><div class="lang"><h3>Spanish</h3><span class="meter"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div></li>
+    </ul>
+  </section>
+
   <section id="contact" class="contact">
-    <div class="sec-head"><span class="num">08</span><h2>Let's Talk</h2></div>
+    <div class="sec-head"><span class="num">09</span><h2>Let's Talk</h2></div>
     <p>Open to conversations about AI agents, cloud infrastructure and engineering roles.</p>
     <div class="contact-links">
       <a class="mail" href="mailto:mesroptnamak@gmail.com"><span>Email</span>mesroptnamak@gmail.com</a>
