@@ -14,8 +14,12 @@ BLOCK = re.compile(r"(<!-- substack:start -->).*?\n([ \t]*<!-- substack:end -->)
 
 
 def fetch_feed_xml(url: str) -> bytes:
-    # Substack answers 403 to urllib's default User-Agent.
-    request = urllib.request.Request(url, headers={"User-Agent": "mesropt.github.io posts updater"})
+    # Substack answers 403 to non-browser User-Agents, from GitHub Actions runners too.
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+    }
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.read()
 
